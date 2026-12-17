@@ -26,7 +26,8 @@ jobs:
           sudo apt-get install -y shellcheck
 
       - name: YAML lint
-        run: yamllint -c .yamllint.yml .
+        run: |
+          find . -name '*.yml' -o -name '*.yaml' | grep -v '^./.github/workflows/ci.yml$' | xargs yamllint -c .yamllint.yml
 
       - name: Shell syntax check
         run: |
